@@ -1,0 +1,21 @@
+# Secrets: the Neon CLI writes the database connection strings to .env.local here.
+# Never commit them. The leading "/" means "only in this top folder": backend/.env
+# (safe defaults, no secrets) must stay in git, because the Docker image needs it.
+# Each app ignores its own .env.local in its own .gitignore.
+/.env
+/.env.*
+!/.env.example
+
+# Neon CLI link to the project/branch checked out on this computer.
+.neon
+
+# Packages for neon.ts (the root package.json). The apps have their own.
+node_modules/
+
+# Editor and OS files. Each app has its own .gitignore for build output and secrets.
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,82 @@
+.page {
+  padding-top: 28px;
+}
+
+.title {
+  margin-bottom: 20px;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 20px;
+  background: var(--row-bg);
+}
+
+.order:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.covers {
+  display: flex;
+}
+
+.covers img {
+  width: 40px;
+  height: 60px;
+  object-fit: cover;
+  background: var(--surface-mid);
+  box-shadow: 0 0 0 2px var(--surface-dark);
+}
+
+.covers img + img {
+  margin-left: -16px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  color: var(--text-lilac-light);
+  font-size: 13px;
+}
+
+.total {
+  min-width: 80px;
+  font-size: 18px;
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  .order {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .order > :global(span) {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

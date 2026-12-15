@@ -1,0 +1,19 @@
+framework:
+    cache:
+        # The "app" cache (homepage blocks, rate limiter counters) is stored on the
+        # filesystem. On Render the disk is reset on every deploy, which is fine for
+        # both: they are only short-lived helpers, never the source of truth.
+        app: cache.adapter.filesystem
+
+when@test:
+    framework:
+        cache:
+            # In tests the cache lives in memory and starts empty for every test,
+            # so cached homepage blocks never leak between tests.
+            app: cache.adapter.array
+            pools:
+                # Except the login/sign-up counters: Symfony empties memory caches after
+                # every request, so they would never reach the limit. They use files, as
+                # in production, and ApiTestCase empties them before every test.
+                cache.rate_limiter:
+                    adapter: cache.adapter.filesystem

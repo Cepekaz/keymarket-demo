@@ -1,0 +1,9 @@
+# Store and check out text files with LF line endings, also on Windows.
+# The Docker start script (backend/docker/start.sh) runs on Linux and breaks with CRLF.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary

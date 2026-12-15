@@ -1,0 +1,86 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.demoStrip {
+  padding: 7px 20px;
+  background: var(--surface-dark);
+  color: var(--text-lilac-light);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.main {
+  flex: 1;
+  padding-bottom: 60px;
+}
+
+.footer {
+  padding: 40px 0;
+  background: var(--surface-dark);
+  color: var(--text-lilac);
+}
+
+.footerInner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  gap: 30px;
+}
+
+.footerInner a {
+  display: block;
+  padding: 3px 0;
+  color: var(--text-lilac-light);
+}
+
+.footerInner a:hover {
+  color: #fff;
+}
+
+.footerLogo {
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.footerTitle {
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.footerText {
+  font-size: 13px;
+}
+
+.wake {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(460px, calc(100% - 32px));
+  padding: 14px 18px;
+  background: var(--surface-dark);
+  border: 1px solid var(--violet);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.wake p {
+  color: var(--text-lilac-light);
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .footerInner {
+    grid-template-columns: 1fr 1fr;
+  }
+}

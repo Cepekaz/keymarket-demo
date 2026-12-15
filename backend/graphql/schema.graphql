@@ -1,0 +1,360 @@
+"""
+The whole public API of the marketplace.
+Every field is resolved by a method with the same name in src/GraphQL/Resolver/*.
+"""
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type Query {
+  "Homepage blocks in display order. Each block is built by its own provider service."
+  homepage: [HomepageBlock!]!
+
+  "Store catalog with filters, sorting, text search and pagination."
+  products(filter: ProductFilter, sort: ProductSort, page: Int = 1, pageSize: Int = 24): ProductPage!
+
+  "Typo-tolerant instant results for the header search box."
+  searchSuggestions(query: String!, limit: Int = 6): SearchSuggestions!
+
+  "One product with its seller offers. Null when the slug does not exist."
+  product(slug: String!): Product
+
+  "Re-prices a client-side cart: current prices, stock and problems for each line."
+  cart(items: [CartItemInput!]!): Cart!
+
+  "The signed-in user, or null for visitors."
+  me: User
+
+  "Order history of the signed-in user (newest first). Requires sign-in."
+  myOrders: [Order!]!
+
+  "One order of the signed-in user. Requires sign-in."
+  order(id: ID!): Order
+}
+
+type Mutation {
+  "Creates an account and signs it in."
+  register(input: RegisterInput!): AuthPayload!
+
+  "Signs in with email and password."
+  login(input: LoginInput!): AuthPayload!
+
+  "Creates an order and reserves keys for 15 minutes. Requires sign-in."
+  checkout(input: CheckoutInput!): Order!
+
+  "Pays a pending order through the simulated payment provider. Requires sign-in."
+  payOrder(input: PayOrderInput!): PaymentResult!
+}
+
+# ---------------------------------------------------------------- Homepage
+
+"A homepage section. The frontend picks a component by __typename."
+union HomepageBlock = BannerCarouselBlock | ProductRailBlock | CategoryGridBlock
+
+type BannerCarouselBlock {
+  id: ID!
+  banners: [Banner!]!
+}
+
+type Banner {
+  id: ID!
+  title: String!
+  subtitle: String
+  imageUrl: String!
+  ctaLabel: String!
+  linkUrl: String!
+}
+
+type ProductRailBlock {
+  id: ID!
+  "Optional heading (all block titles are nullable, so blocks can be queried together)."
+  title: String
+  subtitle: String
+  "Where the 'See all' button leads (a store URL with filters)."
+  viewAllUrl: String
+  products: [Product!]!
+}
+
+type CategoryGridBlock {
+  id: ID!
+  title: String
+  categories: [Category!]!
+}
+
+type Category {
+  id: ID!
+  name: String!
+  "Icon key, e.g. 'pc' or 'gift'. The frontend maps keys to SVG icons."
+  icon: String!
+  linkUrl: String!
+}
+
+# ---------------------------------------------------------------- Catalog
+
+enum ProductType {
+  GAME
+  DLC
+  GIFT_CARD
+  SUBSCRIPTION
+}
+
+enum ProductSort {
+  "Best match for the search text (default when a query is given)."
+  RELEVANCE
+  "Most sold first (default without a query)."
+  POPULAR
+  PRICE_ASC
+  PRICE_DESC
+  NEWEST
+  DISCOUNT
+}
+
+input ProductFilter {
+  "Free text; tolerant to typos and partial names."
+  query: String
+  "Platform codes, e.g. ['steam', 'xbox']."
+  platforms: [String!]
+  "Region codes, e.g. ['global', 'europe']."
+  regions: [String!]
+  types: [ProductType!]
+  "Minimum price in cents (inclusive)."
+  minPrice: Int
+  "Maximum price in cents (inclusive)."
+  maxPrice: Int
+  "Show products that currently have no offer in stock. Default: false."
+  includeOutOfStock: Boolean
+}
+
+"An amount of money in the smallest unit (cents)."
+type Money {
+  cents: Int!
+  currency: String!
+}
+
+type Platform {
+  code: String!
+  name: String!
+  device: String!
+  "How a buyer redeems a key on this platform (shown on the product page)."
+  activation: String!
+}
+
+type Region {
+  code: String!
+  name: String!
+  description: String!
+}
+
+type Product {
+  id: ID!
+  slug: String!
+  "Base name shared by all versions, e.g. 'ELDEN RING'."
+  name: String!
+  "Full listing title, e.g. 'ELDEN RING (PC) Steam Key GLOBAL'."
+  title: String!
+  type: ProductType!
+  platform: Platform!
+  region: Region!
+  coverUrl: String!
+  heroUrl: String
+  screenshots: [String!]!
+  description: String!
+  developer: String
+  publisher: String
+  "ISO date, e.g. '2022-02-25'."
+  releaseDate: String
+  genres: [String!]!
+  metacritic: Int
+  "Official price, used to show the discount."
+  retailPrice: Money!
+  "Cheapest offer that is in stock; null when nobody has keys."
+  lowestPrice: Money
+  discountPercent: Int!
+  "Number of sellers with keys in stock."
+  offerCount: Int!
+  inStock: Boolean!
+  "All seller offers, cheapest first (out-of-stock offers last)."
+  offers: [Offer!]!
+  "Other platform/region versions of the same game."
+  otherVersions: [Product!]!
+}
+
+type Seller {
+  id: ID!
+  name: String!
+  "Rating out of 10."
+  rating: Float!
+  reviewsCount: Int!
+  verified: Boolean!
+}
+
+type Offer {
+  id: ID!
+  seller: Seller!
+  price: Money!
+  "Keys this seller can deliver right now."
+  stock: Int!
+  discountPercent: Int!
+  "Compact product info, so a cart line can be rendered from the offer alone."
+  product: Product!
+}
+
+type ProductPage {
+  items: [Product!]!
+  total: Int!
+  page: Int!
+  pageSize: Int!
+  totalPages: Int!
+  facets: Facets!
+  "Closest product name when the query matched nothing (e.g. 'witcher' for 'wticher')."
+  didYouMean: String
+}
+
+type Facets {
+  platforms: [FacetValue!]!
+  regions: [FacetValue!]!
+  types: [FacetValue!]!
+  "Cheapest and most expensive price (cents) among matching products."
+  priceRange: PriceRange
+}
+
+type FacetValue {
+  value: String!
+  label: String!
+  "How many products you would get by selecting this value (other filters kept)."
+  count: Int!
+}
+
+type PriceRange {
+  min: Int!
+  max: Int!
+}
+
+type SearchSuggestions {
+  products: [Product!]!
+  total: Int!
+  didYouMean: String
+}
+
+# ---------------------------------------------------------------- Cart & checkout
+
+input CartItemInput {
+  offerId: ID!
+  quantity: Int!
+}
+
+type Cart {
+  lines: [CartLine!]!
+  total: Money!
+  itemCount: Int!
+  "True when some line cannot be bought as-is (out of stock, missing offer...)."
+  hasProblems: Boolean!
+}
+
+type CartLine {
+  offerId: ID!
+  "Null when the offer no longer exists."
+  offer: Offer
+  quantity: Int!
+  "Keys available for this offer right now."
+  available: Int!
+  lineTotal: Money!
+  "Null when fine; otherwise NOT_FOUND, OUT_OF_STOCK or INSUFFICIENT_STOCK."
+  problem: String
+}
+
+input CheckoutInput {
+  items: [CartItemInput!]!
+  "Random id generated by the client per checkout attempt; retries reuse it."
+  idempotencyKey: String!
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  EXPIRED
+  CANCELLED
+}
+
+type Order {
+  id: ID!
+  status: OrderStatus!
+  total: Money!
+  createdAt: String!
+  "Keys stay reserved until this moment."
+  expiresAt: String!
+  paidAt: String
+  items: [OrderItem!]!
+  payments: [Payment!]!
+}
+
+type OrderItem {
+  id: ID!
+  productTitle: String!
+  productSlug: String!
+  coverUrl: String!
+  sellerName: String!
+  unitPrice: Money!
+  quantity: Int!
+  "The purchased digital keys. Empty until the order is paid."
+  keys: [String!]!
+}
+
+enum PaymentStatus {
+  SUCCEEDED
+  FAILED
+}
+
+type Payment {
+  id: ID!
+  status: PaymentStatus!
+  amount: Money!
+  cardBrand: String
+  cardLast4: String
+  failureMessage: String
+  createdAt: String!
+}
+
+input PayOrderInput {
+  orderId: ID!
+  "Only test cards are accepted, e.g. 4242 4242 4242 4242."
+  cardNumber: String!
+  "MM/YY"
+  expiry: String!
+  cvc: String!
+  cardHolder: String!
+}
+
+type PaymentResult {
+  success: Boolean!
+  order: Order!
+  "Why the payment failed (card declined, insufficient funds...)."
+  errorMessage: String
+}
+
+# ---------------------------------------------------------------- Accounts
+
+input RegisterInput {
+  email: String!
+  password: String!
+  displayName: String!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type AuthPayload {
+  "Send as 'Authorization: Bearer <token>' on later requests."
+  token: String!
+  user: User!
+}
+
+type User {
+  id: ID!
+  email: String!
+  displayName: String!
+  createdAt: String!
+}

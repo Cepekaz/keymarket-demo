@@ -1,0 +1,137 @@
+.page {
+  padding-top: 28px;
+}
+
+.title {
+  margin-bottom: 20px;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 24px;
+  align-items: start;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--surface-panel);
+}
+
+.testMode {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--yellow);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.testMode strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--yellow);
+}
+
+.testMode p {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.testCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.testCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  text-align: left;
+}
+
+.testCard:hover {
+  border-color: var(--yellow);
+}
+
+.testCard code {
+  font-family: 'Consolas', 'Menlo', monospace;
+  font-weight: 700;
+}
+
+.testCard span {
+  color: var(--text-lilac-light);
+  font-size: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: var(--surface-dark);
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(250, 211, 24, 0.12);
+  color: var(--yellow);
+  font-weight: 600;
+}
+
+.summaryTitle {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    order: -1;
+  }
+
+  .testCards {
+    grid-template-columns: 1fr;
+  }
+}

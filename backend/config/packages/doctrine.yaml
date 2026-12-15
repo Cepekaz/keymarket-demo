@@ -1,0 +1,14 @@
+# We use Doctrine DBAL only (plain SQL), not the ORM:
+# every query lives in a repository class and can be read as-is.
+doctrine:
+    dbal:
+        url: '%env(resolve:DATABASE_URL)%'
+        # Neon runs PostgreSQL 18 (project eneba-marketplace, aws-eu-central-1).
+        server_version: '18'
+        profiling_collect_backtrace: '%kernel.debug%'
+
+when@test:
+    doctrine:
+        dbal:
+            # Tests run against "<dbname>_test" so they never touch dev data.
+            dbname_suffix: '_test%env(default::TEST_TOKEN)%'

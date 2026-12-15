@@ -1,0 +1,59 @@
+{
+  "_about": "Homepage content loaded by `bin/console app:seed`. In a real shop this would be edited in an admin panel; the frontend only renders what the API returns.",
+  "banners": [
+    {
+      "title": "Clair Obscur: Expedition 33",
+      "subtitle": "The acclaimed turn-based RPG set in a Belle Epoque-inspired world.",
+      "imageFrom": "clair-obscur-expedition-33",
+      "ctaLabel": "Shop now",
+      "linkUrl": "/product/clair-obscur-expedition-33-pc-steam-key-global"
+    },
+    {
+      "title": "Battlefield 6",
+      "subtitle": "Large-scale warfare on PC, Xbox and PlayStation. Pick the seller with the best price.",
+      "imageFrom": "battlefield-6",
+      "ctaLabel": "See offers",
+      "linkUrl": "/product/battlefield-6-pc-steam-key-global"
+    },
+    {
+      "title": "Hollow Knight: Silksong",
+      "subtitle": "Hornet's adventure is here, on every major platform.",
+      "imageFrom": "hollow-knight-silksong",
+      "ctaLabel": "Shop now",
+      "linkUrl": "/product/hollow-knight-silksong-pc-steam-key-global"
+    },
+    {
+      "title": "Kingdom Come: Deliverance II",
+      "subtitle": "Medieval Bohemia, rebuilt in stunning detail.",
+      "imageFrom": "kingdom-come-deliverance-ii",
+      "ctaLabel": "Shop now",
+      "linkUrl": "/product/kingdom-come-deliverance-ii-pc-steam-key-global"
+    },
+    {
+      "title": "Baldur's Gate 3",
+      "subtitle": "Gather your party for one of the most celebrated RPGs ever made.",
+      "imageFrom": "baldurs-gate-3",
+      "ctaLabel": "Shop now",
+      "linkUrl": "/product/baldurs-gate-3-pc-steam-key-global"
+    }
+  ],
+  "categories": [
+    { "name": "PC games", "icon": "pc", "linkUrl": "/store?platforms=steam,ea,battlenet,ubisoft,rockstar&types=GAME" },
+    { "name": "Xbox", "icon": "xbox", "linkUrl": "/store?platforms=xbox" },
+    { "name": "PlayStation", "icon": "playstation", "linkUrl": "/store?platforms=psn" },
+    { "name": "Nintendo", "icon": "nintendo", "linkUrl": "/store?platforms=nintendo" },
+    { "name": "Gift cards", "icon": "gift", "linkUrl": "/store?types=GIFT_CARD" },
+    { "name": "Subscriptions", "icon": "subscription", "linkUrl": "/store?types=SUBSCRIPTION" },
+    { "name": "DLCs", "icon": "dlc", "linkUrl": "/store?types=DLC" },
+    { "name": "Under €10", "icon": "tag", "linkUrl": "/store?maxPrice=10&sort=PRICE_ASC" }
+  ],
+  "blocks": [
+    { "type": "banner_carousel", "title": null, "config": { "cacheSeconds": 300 } },
+    { "type": "category_grid", "title": "Browse by category", "config": { "cacheSeconds": 300 } },
+    { "type": "best_sellers", "title": "Best sellers", "config": { "limit": 12, "subtitle": "What other gamers are buying right now", "viewAllUrl": "/store?sort=POPULAR" } },
+    { "type": "deals", "title": "Biggest discounts", "config": { "limit": 12, "subtitle": "The lowest prices compared to retail", "viewAllUrl": "/store?sort=DISCOUNT" } },
+    { "type": "new_releases", "title": "New releases", "config": { "limit": 12, "viewAllUrl": "/store?sort=NEWEST" } },
+    { "type": "product_type_rail", "title": "Gift cards", "config": { "productType": "gift_card", "limit": 12, "subtitle": "Top up your wallet on any platform", "viewAllUrl": "/store?types=GIFT_CARD" } },
+    { "type": "product_type_rail", "title": "Subscriptions", "config": { "productType": "subscription", "limit": 12, "viewAllUrl": "/store?types=SUBSCRIPTION" } }
+  ]
+}

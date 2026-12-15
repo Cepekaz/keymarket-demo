@@ -1,0 +1,14 @@
+# Protection against password guessing and mass sign-ups.
+# Autowired by argument name: $loginLimiter, $registrationLimiter (see AuthService).
+framework:
+    rate_limiter:
+        login:
+            policy: sliding_window
+            limit: 10
+            interval: '15 minutes'
+            lock_factory: null
+        registration:
+            policy: fixed_window
+            limit: 10
+            interval: '1 hour'
+            lock_factory: null

@@ -1,0 +1,26 @@
+# Render Blueprint for the API (Symfony, PHP 8.4, Apache in Docker).
+# In Render: New > Blueprint > pick this GitHub repository. Render reads this file,
+# asks once for DATABASE_URL, builds backend/Dockerfile and starts the service.
+# Step-by-step guide: docs/DEPLOY.md
+services:
+  - type: web
+    name: keymarket-api              # public URL: https://keymarket-api.onrender.com
+    runtime: docker
+    rootDir: backend                 # Dockerfile and build context: the backend/ folder
+    buildFilter:
+      paths:
+        - backend/**                 # frontend-only changes do not rebuild the API
+    region: frankfurt                # same region as the Neon database (aws-eu-central-1)
+    plan: free                       # sleeps after 15 minutes without visitors, wakes in about a minute
+    healthCheckPath: /health         # answers 200 only when the database answers too
+    envVars:
+      - key: PORT                    # Apache listens on this port (see backend/Dockerfile)
+        value: "8080"
+      - key: DATABASE_URL            # Neon "production" branch, direct (not pooled) connection string
+        sync: false                  # Render asks for it when the Blueprint is created; never commit it
+      - key: APP_SECRET
+        generateValue: true          # Render makes a random 256-bit value
+      - key: JWT_SECRET              # signs login tokens
+        generateValue: true
+      - key: CORS_ALLOW_ORIGIN       # websites allowed to call the API from a browser (regular expression)
+        value: '^https://keymarket-demo[a-z0-9-]*\.vercel\.app$'

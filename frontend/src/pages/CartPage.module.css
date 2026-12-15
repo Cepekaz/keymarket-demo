@@ -1,0 +1,161 @@
+.page {
+  padding-top: 28px;
+}
+
+.title {
+  margin-bottom: 20px;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 24px;
+  align-items: start;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 60px 1fr auto auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 16px;
+  background: var(--row-bg);
+}
+
+.lineProblem {
+  box-shadow: inset 3px 0 0 var(--pink);
+}
+
+.thumb img {
+  width: 60px;
+  height: 90px;
+  object-fit: cover;
+  background: var(--surface-mid);
+}
+
+.lineInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lineTitle {
+  font-weight: 800;
+}
+
+.lineTitle:hover {
+  text-decoration: underline;
+}
+
+.lineSeller,
+.unitPrice {
+  color: var(--text-lilac-light);
+  font-size: 13px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.quantity button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.quantity button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.quantity button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.quantity span {
+  min-width: 28px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.lineTotal {
+  min-width: 90px;
+  font-size: 18px;
+  text-align: right;
+}
+
+.remove {
+  height: 34px;
+}
+
+.problem {
+  grid-column: 1 / -1;
+  color: var(--pink);
+  font-weight: 600;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: var(--surface-panel);
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-soft);
+}
+
+.total {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-lilac-light);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .line {
+    grid-template-columns: 60px 1fr auto;
+  }
+
+  .quantity {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .lineTotal {
+    grid-column: 3;
+  }
+}

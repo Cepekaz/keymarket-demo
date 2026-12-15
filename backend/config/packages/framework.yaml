@@ -1,0 +1,15 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(APP_SECRET)%'
+
+    # Stateless JSON API: authentication uses Bearer tokens, so no PHP sessions/cookies.
+    session: false
+
+    # On Render, requests arrive through Render's load balancer. Trusting it lets
+    # getClientIp() return the real visitor IP (needed for per-IP rate limiting).
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-port', 'x-forwarded-host']
+
+when@test:
+    framework:
+        test: true

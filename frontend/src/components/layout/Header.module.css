@@ -1,0 +1,201 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  box-shadow: 0 1px 0 var(--border-band);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 76px;
+}
+
+.logo {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.demo {
+  margin-top: 2px;
+  padding: 2px 5px;
+  background: var(--yellow);
+  color: var(--surface-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.cart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.cart:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.count {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--yellow);
+  color: var(--surface-dark);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+}
+
+.guest {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.accountPlaceholder {
+  width: 120px;
+}
+
+.account {
+  position: relative;
+}
+
+.accountButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  font-weight: 800;
+}
+
+.accountButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.accountName {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 60;
+  min-width: 220px;
+  padding: 6px 0;
+  background: var(--surface-panel);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.menuEmail {
+  padding: 8px 16px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-lilac-light);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+  text-align: left;
+}
+
+.menuItem:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.nav {
+  background: var(--nav-bg);
+}
+
+.navInner {
+  display: flex;
+  gap: 4px;
+  height: 50px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--text-soft);
+  font-weight: 800;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+
+.navLink:hover {
+  color: #fff;
+}
+
+.navLink[aria-current='page'] {
+  color: #fff;
+  border-bottom-color: var(--yellow);
+}
+
+@media (max-width: 800px) {
+  .top {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .actions {
+    order: 2;
+  }
+
+  .top > :global(*):nth-child(2) {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .guest :global(.btn-outline) {
+    display: none;
+  }
+
+  .accountName {
+    display: none;
+  }
+}

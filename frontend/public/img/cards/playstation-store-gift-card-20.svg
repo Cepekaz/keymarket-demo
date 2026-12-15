@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00246b"/>
+      <stop offset="1" stop-color="#0070d1"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#g)"/>
+  <circle cx="520" cy="120" r="230" fill="#ffffff" opacity="0.06"/>
+  <circle cx="60" cy="820" r="260" fill="#ffffff" opacity="0.05"/>
+  <text x="300" y="330" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="34" fill="#ffffff" letter-spacing="2">PLAYSTATION STORE</text>
+  <text x="300" y="395" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="30" fill="#ffffff" opacity="0.75" letter-spacing="6">GIFT CARD</text>
+  <text x="300" y="590" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="150" fill="#ffffff">€20</text>
+  <text x="300" y="840" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#ffffff" opacity="0.55">DIGITAL CODE · DEMO</text>
+</svg>
