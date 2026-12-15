@@ -3,9 +3,9 @@
 The full conversation with Claude Code (Anthropic's coding agent, model Claude Opus 5.5) in which keymarket was
 built on 14–15 December 2026. It was exported from the session's transcript file.
 
-**What is in it:** all 21 of my messages and all 95 of the agent's messages, word for word; the question
+**What is in it:** all 24 of my messages and all 102 of the agent's messages, word for word; the question
 cards the agent showed me, with my answers; the "next-step boxes" the app showed at the end of a turn, with their
-buttons; and one line for each of the agent's 695 tool calls (reading and editing files, running commands, using the
+buttons; and one line for each of the agent's 714 tool calls (reading and editing files, running commands, using the
 browser), folded under "tool calls". The ticks on the agent's task list are not listed.
 
 **What is not in it:** what the tools returned (file contents, command output); the agent's private reasoning; text the
@@ -2243,5 +2243,161 @@ Step 6: checking the links, the markdown structure and the file size.
 - **Edit** `%TEMP%\…\scratchpad\chatlog\export-chat-log.js`
 - **Bash**: Look for an already installed Markdown renderer
 - **Bash**: Regenerate the final log and rerun every check
+
+</details>
+
+All checks pass on the final file. Let me check one detail from earlier in the session before I wrap up.
+
+<details><summary>1 tool call: 1 file read/search</summary>
+
+- **Grep** `If you want to keep this work|move this session to a folder` in `docs\ai-chat-log.md`
+
+</details>
+
+> **Next-step box:** The chat log is in docs/ai-chat-log.md, and the README links to it. Scans found no secrets, email addresses or private details, and all 94 doc links work. Nothing is committed or pushed yet, and GitHub's rendering isn't checked.
+>
+> **Question:** Commit the docs and the chat log to the branch? [Commit]
+
+The chat log is ready: [docs/ai-chat-log.md](ai-chat-log.md). It's 129 KB, about 2,250 lines.
+
+**What's in it**
+- All 21 of your messages and all 95 of mine, word for word, under day and time headings.
+- Both question cards with your answers. The first card was in Lithuanian, so it has English translations in brackets.
+- The next-step boxes with their buttons, so one-click answers like "Yes, tune search" make sense.
+- One line for each of my 695 tool calls (file reads and edits, commands, browser steps). They're folded under "tool calls" so the conversation stays easy to read. Failed and blocked calls are marked, including one that the auto mode safety check stopped.
+- A marker at each of the 7 places where my context was compacted.
+
+**What's left out:** what the tools returned, my private reasoning, and text the app adds by itself (session context, reminders, summaries). Your two screenshots are each described in one line. The log's header explains all of this, so Eneba knows what they're reading.
+
+**Privacy:** no database addresses, passwords, keys or tokens are in the log, and your Gmail address doesn't appear. Two things you should know:
+- I replaced the name of your other repository (it came up in the Vercel step) with "[name removed]". Tell me if you want it shown.
+- Your full name and GitHub username stay. So do the Neon project and organization IDs in your Neon message: they're only names, not keys.
+
+**README:** the log is linked in three places:
+- the links table at the top;
+- the project structure;
+- the "How AI was used" section.
+
+**Two things to keep in mind**
+- The log only covers the conversation up to now. Before you send everything to Eneba, ask me to refresh it so it includes the rest. The script that makes it is `%TEMP%\…\scratchpad\chatlog\export-chat-log.js`.
+- The README, the two guides and the log exist only in this session's folder until they're committed and pushed.
+
+If you want to keep this work, I can move this session to a folder you choose.
+
+### Me · 08:55 UTC
+
+> Commit the working tree changes with a sensible message.
+
+### Claude · 08:56 UTC
+
+<details><summary>2 tool calls: 1 other, 1 command</summary>
+
+- **Task list**: Check changes, author and secrets → Commit on docs/readme-and-guide → Confirm the commit
+- **Bash**: Stage the docs and check them for secrets
+
+</details>
+
+The four files are staged and clean, and the author is set to your name with the GitHub no-reply address. Committing now.
+
+<details><summary>2 tool calls: 2 commands</summary>
+
+- **Bash**: Commit the docs on the docs branch
+- **Bash**: Confirm the commit, author and clean tree
+
+</details>
+
+> **Next-step box:** The docs and the chat log are committed on docs/readme-and-guide as 9e19281, under your name and GitHub no-reply address. Nothing is pushed yet, so GitHub's main still has only the first commit.
+>
+> **Question:** Push the docs to main on GitHub? [Yes, push to main] [Create PR]
+
+The four files are committed on the `docs/readme-and-guide` branch:
+
+**9e19281 — Add README, how-it-works guide and AI chat log**
+
+The commit message has one line per file:
+- README.md
+- docs/HOW-IT-WORKS.md
+- the updated docs/DEPLOY.md
+- docs/ai-chat-log.md
+
+It ends with the line that lists Claude as co-author, so the history matches the chat log.
+
+- **Author:** your name with your GitHub no-reply address, so your Gmail isn't in the commit.
+- **Secret check:** before committing, I scanned the staged changes for database passwords, Neon hosts, your email and unrelated private words. Nothing was found.
+- **Tree:** clean, no other changes left.
+
+None of this is on GitHub yet, so anyone opening the repo now won't see the README. Pushing to main will make the Vercel site rebuild, but the site won't look any different. Render skips changes that only touch docs, so the API stays as it is.
+
+Before you send the links to Eneba, remember to have me refresh the chat log, so it also covers this last part of the conversation.
+
+### Me · 08:58 UTC
+
+> Yes, push to main
+
+### Claude · 08:58 UTC
+
+<details><summary>2 tool calls: 1 other, 1 command</summary>
+
+- **Task list**: Check what will be pushed → Push the commit to main → Check README and log on GitHub → Check the site after Vercel rebuilds
+- **Bash**: Compare the docs branch with GitHub's main
+
+</details>
+
+Only the docs commit goes to main, and it's a clean fast-forward. Pushing now. If the saved GitHub sign-in has expired, the push fails instead of waiting, and I'll ask you to sign in again.
+
+<details><summary>1 tool call: 1 command</summary>
+
+- **Bash**: Push the docs commit to main on GitHub
+
+</details>
+
+Pushed: GitHub's main went from `ab22918` to `9e19281`. Next I'll update the local main to match and check the repo page on GitHub.
+
+<details><summary>9 tool calls: 2 commands, 7 browser steps</summary>
+
+- **Bash**: Update local main and compare with GitHub
+- **Browser**: opened https://github.com/Cepekaz/keymarket-demo
+- **Browser**: read the page with a script
+- **Browser**: looked for "How it fits together"
+- **Browser**: scroll_to · waited 2s · took a screenshot
+- **Browser**: opened https://github.com/Cepekaz/keymarket-demo/blob/main/docs/ai-chat-log.md
+- **Browser**: read the page with a script
+- **Browser**: read the page with a script
+- **Bash**: Check Vercel's deploy status and the live site
+
+</details>
+
+> **Next-step box:** The docs commit is on GitHub's main, and GitHub shows the README, the diagram and the full chat log correctly. Vercel's rebuild succeeded and the site still loads. The chat log stops before this push, so it still needs one last refresh.
+>
+> **Question:** Refresh the chat log now? [Yes, refresh it]
+
+The docs are pushed to GitHub. The `9e19281` commit went to main as a clean fast-forward, so the repo now has 2 commits. Your local `main` matches GitHub.
+
+**On GitHub**
+- **README:** the repo's front page shows it with all its sections and tables. The architecture diagram is drawn as a picture, not left as raw code. The chat log is linked from the links table and from "How AI was used".
+- **Chat log:** [docs/ai-chat-log.md](ai-chat-log.md) displays in full:
+  - the tool calls are folded into 104 expandable groups;
+  - the first question card shows its English translations;
+  - all 21 links to project files open the right file.
+
+**Live site**
+- Vercel rebuilt automatically after the push, and GitHub shows its status as "Deployment has completed".
+- The homepage, store and product pages all still load.
+- Render didn't redeploy, because only docs changed.
+
+**Left before you submit**
+1. **Refresh the chat log.** The version on GitHub ends before this commit and push. A refresh adds them, and then it needs one more commit and push.
+2. **Send the email** to internship@eneba.com. Include your full name, the GitHub link (https://github.com/Cepekaz/keymarket-demo), the live site (https://keymarket-demo-zeta.vercel.app), the chat log link, and your CV in English. Send it within the assignment's 7-day deadline.
+
+### Me · 09:02 UTC
+
+> Yes, refresh it
+
+### Claude · 09:02 UTC
+
+<details><summary>2 tool calls: 1 other, 1 command</summary>
+
+- **Task list**: Regenerate the chat log → Rerun the privacy and link checks → Review what was added
+- **Bash**: Regenerate the chat log from the transcript
 
 </details>
